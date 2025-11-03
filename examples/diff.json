@@ -1,0 +1,19 @@
+{
+    "spec": "ACE/0.1",
+    "type": "diff",
+    "publisher": "https://calendar.example.org",
+    "version": 4,
+    "baseVersion": 3,
+    "issued_at": "2025-11-03T13:05:00Z",
+    "diff": {
+      "event.title": "Design Review (final)",
+      "event.start": "2025-11-04T15:30:00Z",
+      "event.location": "Room C2"
+    },
+    "reason": "Room conflict and stakeholder availability",
+    "sig": {
+      "alg": "EdDSA",
+      "kid": "https://calendar.example.org/.well-known/ace.jwks#key1",
+      "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImtleTEifQ..."
+    }
+  }

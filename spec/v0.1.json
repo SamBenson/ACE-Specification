@@ -1,0 +1,109 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://acespec.dev/schema/v0.1",
+    "title": "Active Calendar Events (ACE) Envelope v0.1",
+    "description": "A JSON schema defining the ACE envelope format for live, verifiable calendar events built on JSCalendar (RFC 8984).",
+    "type": "object",
+    "required": ["spec", "publisher", "version", "issued_at", "event", "sig"],
+    "properties": {
+      "spec": {
+        "type": "string",
+        "pattern": "^ACE\\/0\\.1$",
+        "description": "Specification identifier, e.g. 'ACE/0.1'."
+      },
+      "publisher": {
+        "type": "string",
+        "format": "uri",
+        "description": "Canonical base URL of the publishing system."
+      },
+      "version": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Monotonic version number incremented on each update."
+      },
+      "issued_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "UTC timestamp when this version was issued."
+      },
+      "type": {
+        "type": "string",
+        "enum": ["full", "diff"],
+        "default": "full",
+        "description": "Indicates whether the envelope contains a full event or an incremental update."
+      },
+      "baseVersion": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "The version number this diff is based on. Required when type='diff'."
+      },
+      "diff": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "Partial update describing changes relative to baseVersion."
+      },
+      "reason": {
+        "type": "string",
+        "description": "Human-readable explanation for the change."
+      },
+      "meta": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "Implementation-specific metadata."
+      },
+      "event": {
+        "type": "object",
+        "description": "Valid JSCalendar event object. The ACE schema does not redefine JSCalendar fields but wraps this object as payload."
+      },
+      "sig": {
+        "type": "object",
+        "required": ["alg", "kid", "jws"],
+        "properties": {
+          "alg": {
+            "type": "string",
+            "enum": ["EdDSA", "ES256"],
+            "description": "JWS algorithm used to sign the event payload."
+          },
+          "kid": {
+            "type": "string",
+            "format": "uri",
+            "description": "Key identifier (URI) pointing to the publisher's JWKS document or key fragment."
+          },
+          "jws": {
+            "type": "string",
+            "description": "Detached compact JWS signature of the canonicalised event object."
+          }
+        },
+        "additionalProperties": false,
+        "description": "JSON Web Signature metadata and payload."
+      }
+    },
+    "if": {
+      "properties": { "type": { "const": "diff" } }
+    },
+    "then": {
+      "required": ["baseVersion", "diff"]
+    },
+    "additionalProperties": false,
+    "examples": [
+      {
+        "spec": "ACE/0.1",
+        "publisher": "https://example.com",
+        "version": 3,
+        "issued_at": "2025-11-03T12:12:00Z",
+        "event": {
+          "@type": "jsevent",
+          "uid": "9f2b1@example.com",
+          "title": "Design Review",
+          "start": "2025-11-04T15:00:00Z",
+          "duration": "PT30M"
+        },
+        "sig": {
+          "alg": "EdDSA",
+          "kid": "https://example.com/.well-known/ace.jwks#key1",
+          "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImtleTEifQ..."
+        }
+      }
+    ]
+  }
+  

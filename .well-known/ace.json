@@ -1,0 +1,7 @@
+{
+  "organization": "Example Corp Calendar",
+  "contact": "admin@example.org",
+  "schema": "https://acespec.dev/schema/v0.1",
+  "jwks_uri": "https://calendar.example.org/.well-known/ace.jwks",
+  "description": "ACE discovery document for Example Corp's event publishing system."
+}

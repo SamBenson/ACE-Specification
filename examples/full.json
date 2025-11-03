@@ -1,0 +1,36 @@
+{
+    "spec": "ACE/0.1",
+    "publisher": "https://calendar.example.org",
+    "version": 3,
+    "issued_at": "2025-11-03T12:12:00Z",
+    "event": {
+      "@type": "jsevent",
+      "uid": "9f2b1@example.org",
+      "title": "Design Review",
+      "start": "2025-11-04T15:00:00Z",
+      "duration": "PT30M",
+      "description": "Review final wireframes and copy with product/design.",
+      "location": "Room B4",
+      "participants": [
+        {
+          "name": "Alex",
+          "email": "alex@example.org",
+          "roles": [
+            "chair"
+          ]
+        },
+        {
+          "name": "Sam",
+          "email": "sam@example.org",
+          "roles": [
+            "required"
+          ]
+        }
+      ]
+    },
+    "sig": {
+      "alg": "EdDSA",
+      "kid": "https://calendar.example.org/.well-known/ace.jwks#key1",
+      "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImtleTEifQ..."
+    }
+  }
